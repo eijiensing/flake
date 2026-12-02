@@ -18,6 +18,7 @@
     ../../modules/home-manager/zed
     ../../modules/home-manager/krita
     ../../modules/home-manager/godot
+    ../../modules/home-manager/ai
   ];
 
   nixpkgs = {
