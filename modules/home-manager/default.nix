@@ -5,6 +5,7 @@
     ./firefox
     ./fish
     ./fzf
+		./feh
     ./git
     ./golang
     ./gtk
