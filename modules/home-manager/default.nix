@@ -1,6 +1,7 @@
 {
   imports = [
     ./alacritty
+		./localsend
     ./extraction
     ./firefox
     ./fish
