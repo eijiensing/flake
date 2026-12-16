@@ -30,7 +30,11 @@ vim.pack.add({
 	{ src = "https://github.com/dchinmay2/alabaster.nvim" },
 	{ src = "https://github.com/junegunn/seoul256.vim" },
 	{ src = "https://github.com/wuelnerdotexe/vim-enfocado" },
-	{ src = "https://github.com/romgrk/github-light.vim" }
+	{ src = "https://github.com/romgrk/github-light.vim" },
+	-- mirror gpui-shell's built-in themes, for the theme-picker loader below
+	{ src = "https://github.com/folke/tokyonight.nvim" },
+	{ src = "https://github.com/rose-pine/neovim", name = "rose-pine" },
+	{ src = "https://github.com/catppuccin/nvim", name = "catppuccin" },
 })
 
 -- require'nvim-treesitter'.install { 'all' }
@@ -67,5 +71,24 @@ vim.lsp.enable({ "eslint","gopls", "zls", "lua_ls", "vtsls", "rust_analyzer", "q
 vim.opt.background = "light"
 vim.cmd.colorscheme("github-light")
 
+-- gpui-shell's theme picker writes the active theme's slug here on every
+-- change (see src/theme/targets.rs::NeovimTarget). Mirrors it to one of the
+-- colorscheme plugins above for sessions started after that, leaving the
+-- static choice above untouched when the file is absent (e.g. gpui-shell has
+-- never been used to set a theme) or names something not in this table.
+local gpui_shell_colorschemes = {
+	["gruvbox-dark"] = { background = "dark", colorscheme = "gruvbox-material" },
+	["tokyo-night"] = { background = "dark", colorscheme = "tokyonight" },
+	["rose-pine"] = { background = "dark", colorscheme = "rose-pine" },
+	["catppuccin-latte"] = { background = "light", colorscheme = "catppuccin-latte" },
+}
+
+local state_path = vim.fn.expand("~/.local/state/gpui-shell/neovim-theme")
+local slug = vim.fn.filereadable(state_path) == 1 and vim.fn.trim(vim.fn.readfile(state_path)[1] or "") or nil
+local picked = slug and gpui_shell_colorschemes[slug]
+if picked then
+	vim.opt.background = picked.background
+	vim.cmd.colorscheme(picked.colorscheme)
+end
 
 vim.cmd(":hi statusline guibg=NONE")

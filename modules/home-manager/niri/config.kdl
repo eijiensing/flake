@@ -3,6 +3,13 @@ spawn-at-startup "gpui-shell"
 spawn-at-startup "awww-daemon" "--namespace" "overview"
 spawn-at-startup "sh" "-c" "sleep 2; awww img --namespace overview ~/Pictures/Wallpapers/fixedimmortaltravel.webp"
 
+// Bluetooth tray applet; registers as a StatusNotifierItem rather than
+// drawing its own window, so there is nothing else to configure for it here.
+// (The graphical polkit authentication agent is also spawned at startup —
+// see modules/home-manager/niri/default.nix, which appends it with its full
+// Nix store path since it has no `bin/` entry to put on PATH.)
+spawn-at-startup "blueman-applet"
+
 prefer-no-csd
 
 gestures {
@@ -44,7 +51,7 @@ layout {
 
     border {
         width 4
-        active-color "#81A8DE"
+        active-color "#81A8DE" /*gpui-shell:accent*/
         inactive-color "#00000000"
     }
 		focus-ring {

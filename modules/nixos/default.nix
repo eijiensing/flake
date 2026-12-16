@@ -8,5 +8,7 @@
     ./ly
     ./utils
 		./gnome-key-ring
+    ./bluetooth
+    ./polkit
   ];
 }

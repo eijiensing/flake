@@ -11,6 +11,7 @@
     ./golang
     ./gtk
     ./awww
+    ./gpui-shell
     ./jq
     ./neovim
     ./niri

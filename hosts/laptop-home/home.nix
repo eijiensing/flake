@@ -9,7 +9,7 @@
 {
   imports = [
 		../../modules/home-manager
-    ../../modules/home-manager/discord
+    ../../modules/home-manager/vesktop
     ../../modules/home-manager/neovim
   ];
 
