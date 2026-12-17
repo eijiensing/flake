@@ -139,6 +139,14 @@ binds {
 
     Super+Shift+S { screenshot; }
 
+    // ── Lock / power / session ─────────────────────────────────────
+    // allow-when-locked so re-pressing it while already locked is a no-op
+    // (niri's session-lock protocol only allows one lock client) rather
+    // than silently failing to fire.
+    Super+Escape allow-when-locked=true { spawn "swaylock"; }
+    Super+Shift+Escape { spawn-sh "gpui-shell power"; }
+    Super+Shift+D { spawn "wdisplays"; }
+
     // ── Volume / brightness / media keys ──────────────────────────
     XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+"; }
     XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%-"; }

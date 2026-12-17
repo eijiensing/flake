@@ -10,5 +10,6 @@
 		./gnome-key-ring
     ./bluetooth
     ./polkit
+    ./swaylock
   ];
 }

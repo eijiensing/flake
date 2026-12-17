@@ -9,6 +9,7 @@
 {
   imports = [
     ../../modules/home-manager
+    ../../modules/home-manager/swayidle-suspend
     ../../modules/home-manager/bruno
     ../../modules/home-manager/dotnet
     ../../modules/home-manager/pgadmin

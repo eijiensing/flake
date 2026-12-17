@@ -11,12 +11,16 @@
     ./golang
     ./gtk
     ./awww
+    ./cliphist
     ./gpui-shell
     ./jq
     ./neovim
     ./niri
     ./screenshot
+    ./swaylock
+    ./swayidle
     ./thunar
     ./tmux
+    ./wdisplays
   ];
 }
