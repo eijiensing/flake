@@ -74,8 +74,9 @@ in
       default = [ ];
       description = ''
         Extra themes merged into the shell's built-in catalog (Gruvbox Dark,
-        Tokyo Night, Rose Pine, Catppuccin Latte). A theme reusing a built-in's
-        name replaces it in place rather than duplicating it.
+        Tokyo Night, Rose Pine, Catppuccin Latte, Nord, Ayu Dark, Everforest
+        Dark, Solarized Dark). A theme reusing a built-in's name replaces it
+        in place rather than duplicating it.
       '';
     };
   };
