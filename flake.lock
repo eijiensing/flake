@@ -26,11 +26,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1797504839,
-        "narHash": "sha256-BXDsN0JJwZc0fUnYty4+6s2hKNCjwcsaSQwn0g6GN9A=",
+        "lastModified": 1797636513,
+        "narHash": "sha256-BFg+1qzgrgB80xU+JPQPKuy6t115VwORXDrSiDv9FmQ=",
         "owner": "eijiensing",
         "repo": "gpui-shell",
-        "rev": "30dec62cd10889d57fd1b0b15888ff901bc027d8",
+        "rev": "576c76e9f176ec02ed98e7d56a57a10a08b546b6",
         "type": "github"
       },
       "original": {
